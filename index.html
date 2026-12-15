@@ -5,65 +5,64 @@
 <title>Nasze mieszkanie</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#0b4a52">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#111111" media="(prefers-color-scheme:dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Mieszkanie">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1c);--ink:light-dark(#10292c,#eaf4f3);--mut:light-dark(#566b6d,#9db4b5);--line:light-dark(#dbe5e4,#25393c);--soft:light-dark(#f0f6f4,#142629);--top:light-dark(#0b4a52,#083a41);--btn:light-dark(#0b4a52,#ffd35c);--onbtn:light-dark(#fff,#10292c);--sun:#ffd35c;--bad:light-dark(#b8321a,#ff9b82);--badbg:light-dark(#fde8e2,#45211a);--ok:light-dark(#176a43,#7fd9a8);--okbg:light-dark(#dff3e7,#153a29)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#141414,#f3f3f3);--mut:light-dark(#6a6a6a,#a3a3a3);--line:light-dark(#e8e8e8,#2b2b2b);--edge:light-dark(#8c8c8c,#777);--soft:light-dark(#f6f6f6,#1c1c1c);--bad:light-dark(#c8321f,#ff8a75);--onbad:light-dark(#fff,#111)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,7vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.02em}h2{font-size:21px;line-height:1.2;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,9vw,52px);line-height:1.05;font-weight:500;letter-spacing:-.035em;font-variant-numeric:tabular-nums}h2{font-size:17px;line-height:1.3;font-weight:600}b,strong{font-weight:600}
 button,input,select{font:inherit;color:inherit}
-button{min-height:44px;border:0;border-radius:12px;padding:8px 16px;font-weight:600;background:var(--soft);cursor:pointer}
-button.p{background:var(--btn);color:var(--onbtn)}button.t{background:none;padding-inline:8px;text-decoration:underline;text-underline-offset:3px}button.d{color:var(--bad)}
-button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
-label{display:block;font-weight:600;font-size:15px}
-input:not([type=checkbox]):not([type=radio]),select{display:block;width:100%;min-height:48px;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);font-size:16px;font-weight:500}
-.ck{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:500}.ck input{width:22px;height:22px;flex:none;accent-color:#0b7a80}
+button{min-height:44px;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:15px;font-weight:500;background:none;cursor:pointer}
+button.p{background:var(--ink);border-color:var(--ink);color:var(--bg)}button.t{border-color:transparent;padding-inline:10px;color:var(--mut)}button.d{color:var(--bad)}
+@media(hover:hover){button:not(.p):hover{background:var(--soft);color:var(--ink)}button.d:hover{color:var(--bad)!important}button.p:hover{opacity:.85}}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+label{display:block;font-size:14px;color:var(--mut)}
+input:not([type=checkbox]),select{display:block;width:100%;min-height:48px;margin-top:6px;border:1px solid var(--edge);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink);font-size:16px}
+.ck{display:flex;gap:12px;align-items:center;min-height:44px;font-size:16px;color:var(--ink)}.ck input{width:20px;height:20px;flex:none;accent-color:var(--ink)}
 .m{color:var(--mut);font-size:14px}
-.w{max-width:960px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left))}
-header{background:var(--top);color:#fff;padding-top:env(safe-area-inset-top)}
+.w{width:100%;max-width:720px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left))}
+header{padding-top:env(safe-area-inset-top)}
 header .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
-header .bar b{font-size:17px;overflow-wrap:anywhere}header button{background:none;color:#fff}
-.hero{padding-block:14px 28px;display:grid;gap:18px}.hero p{color:#cfe3e2}
-.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.duo div{background:#ffffff14;border-radius:14px;padding:12px 14px}.duo span{display:block;color:#cfe3e2;font-size:14px}.duo strong{font-size:22px;line-height:1.25}
+header .bar b{font-size:15px;overflow-wrap:anywhere}header #out{margin-right:-10px}
+.hero{padding-block:28px 12px;display:grid;gap:26px}.hero p{color:var(--mut);margin-top:8px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-block:1px solid var(--line)}
+.duo div{padding:14px 0}.duo div+div{border-left:1px solid var(--line);padding-left:20px}.duo span{display:block;color:var(--mut);font-size:14px}.duo strong{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
 nav{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav .w{display:flex;padding-inline:4px}nav button{flex:1 1 auto;background:none;border-radius:0;padding:8px 2px;min-height:58px;font-size:13px;color:var(--mut);border-top:3px solid transparent}
-nav button[aria-current]{color:var(--ink);border-top-color:var(--bad);font-weight:700}
-#app{min-height:100dvh;display:flex;flex-direction:column}main{flex:1;width:100%;padding-block:28px 48px}
-@media(min-width:760px){nav{order:1;position:sticky;top:0;bottom:auto;border:0;border-bottom:1px solid var(--line)}header{order:0}main{order:2}nav button{font-size:15px;border-top:0;border-bottom:3px solid transparent}nav button[aria-current]{border-bottom-color:var(--bad)}}
-section+section{margin-top:40px}
-.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding-block:14px;border-top:1px solid var(--line)}
-.row b{overflow-wrap:anywhere}.row .amt{font-size:19px;font-weight:700;text-align:right;white-space:nowrap}
-.act{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
-.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:7px;padding:2px 8px;background:var(--soft)}.tag.b{background:var(--badbg);color:var(--bad)}.tag.o{background:var(--okbg);color:var(--ok)}
-.empty{background:var(--soft);border-radius:16px;padding:20px}
-.bars{display:grid;gap:10px}.bars>div{display:grid;grid-template-columns:minmax(80px,auto) minmax(0,1fr) auto;gap:12px;align-items:center}.bars i{display:block;height:14px;border-radius:5px;background:#11838a;min-width:3px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-.hist{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:8px}.hist span{border-radius:6px;text-align:center;font-size:13px;line-height:34px;background:var(--soft);color:var(--mut);overflow:hidden}.hist .o{background:var(--okbg);color:var(--ok);font-weight:700}.hist .b{background:var(--badbg);color:var(--bad);font-weight:700}.hist .s{background:var(--sun);color:#10292c;font-weight:700}
-@media(max-width:480px){.hist{grid-template-columns:repeat(6,minmax(0,1fr))}}
-dialog{border:0;border-radius:22px;padding:22px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#04191ccc}
-form{display:grid;gap:16px}.end{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px}.err{color:var(--bad);font-weight:600}.err:empty{display:none}
-.code{font-size:clamp(22px,7vw,30px);font-weight:800;letter-spacing:.04em;background:var(--sun);color:#10292c;border-radius:14px;padding:14px;text-align:center;user-select:all}
-#toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:20;width:max-content;max-width:90vw}
-#login{min-height:100dvh;background:var(--top);color:#fff;display:grid;align-content:center;padding:24px 18px}
-#login>div{width:min(400px,100%);margin:auto;display:grid;gap:24px}#login input{color:var(--ink)}#login .p{background:var(--sun);color:#10292c}#login .t{color:#fff}#login .err{color:#ffc2b3}#login .m{color:#cfe3e2}
-#login svg{width:100%;height:auto;display:block}
+nav .w{display:flex;padding-inline:6px}nav button{flex:1 1 auto;border:0;border-radius:0;padding:8px 2px;min-height:56px;font-size:13px;color:var(--mut)}
+nav button::after{content:"";display:block;width:4px;height:4px;border-radius:50%;margin:5px auto 0;background:transparent}
+nav button[aria-current]{color:var(--ink);font-weight:600}nav button[aria-current]::after{background:var(--ink)}
+#app{min-height:100dvh;display:flex;flex-direction:column}main{flex:1;padding-block:32px 64px}
+@media(min-width:760px){header{order:0}nav{order:1;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);margin-top:12px}main{order:2}nav .w{padding-inline:20px;gap:24px}nav button{flex:none;font-size:15px}}
 @media(max-width:370px){nav button{font-size:12px;letter-spacing:-.02em;padding-inline:0}}
+section+section{margin-top:52px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:4px 12px;flex-wrap:wrap;margin-bottom:10px;min-height:44px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding-block:16px;border-top:1px solid var(--line)}
+.row b{overflow-wrap:anywhere}.row .amt{font-size:18px;font-weight:500;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.act{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}.act .t{padding-inline:8px;margin-inline-start:-4px}
+.tag{font-size:14px;color:var(--mut)}.tag.b{color:var(--bad);font-weight:500}.tag+.tag::before,.tag+.m::before{content:"·";margin-inline:3px 6px;color:var(--mut);font-weight:400}
+.empty{color:var(--mut);border-top:1px solid var(--line);padding-block:18px}
+.bars{display:grid;gap:12px;border-top:1px solid var(--line);padding-top:18px}.bars>div{display:grid;grid-template-columns:minmax(80px,auto) minmax(0,1fr) auto;gap:14px;align-items:center}.bars i{display:block;height:4px;border-radius:2px;background:var(--ink)}
+.hist{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:8px}.hist span{border:1px solid transparent;border-radius:8px;text-align:center;font-size:13px;line-height:32px;color:var(--mut);overflow:hidden}.hist .o{background:var(--ink);color:var(--bg)}.hist .b{background:var(--bad);color:var(--onbad)}.hist .s{border-color:var(--ink);color:var(--ink)}
+@media(max-width:560px){.hist{grid-template-columns:repeat(6,minmax(0,1fr))}}
+dialog{border:1px solid var(--line);border-radius:18px;padding:24px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0008}dialog h2{font-size:20px}
+form{display:grid;gap:18px}.end{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px}.err{color:var(--bad);font-size:15px}.err:empty{display:none}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-size:15px;z-index:20;width:max-content;max-width:90vw}
+#login{min-height:100dvh;display:grid;align-content:center;padding:24px 20px}
+#login>div{width:min(360px,100%);margin:auto;display:grid;gap:28px}#login h1{font-size:34px}#login svg{width:44px;height:44px;display:block}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <meta name="description" content="Wspólna aplikacja mieszkania: czynsz, prąd i obowiązki."></head>
 <body>
 <div id="login" hidden><div>
-<svg viewBox="0 0 400 150" role="img" aria-label="Kamienica z zapalonymi oknami"><path fill="#083a41" d="M0 150V70h70V45h70v105z"/><path fill="#127078" d="M140 150V28l70-24 70 24v122z"/><path fill="#0d5c64" d="M280 150V56h60v22h60v72z"/><g fill="#ffd35c"><path d="M160 44h24v28h-24zM236 44h24v28h-24zM160 88h24v28h-24zM20 88h18v22H20zM300 74h18v22h-18zM360 96h18v22h-18z"/></g><g fill="#083a41"><path d="M198 44h24v28h-24zM236 88h24v28h-24zM92 64h18v22H92zM300 112h18v22h-18z"/><path d="M196 150v-40a14 14 0 0 1 28 0v40z"/></g><circle cx="219" cy="130" r="2.5" fill="#ffd35c"/></svg>
+<svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 20 22 6l17 14M9 17v21h26V17M18 38V26h8v12"/></svg>
 <form id="fl"><h1>Nasze mieszkanie</h1>
 <label>Numer telefonu<input id="l-phone" type="tel" inputmode="tel" autocomplete="username" required></label>
 <label>Hasło<input id="l-pass" type="password" autocomplete="current-password" required></label>
@@ -76,7 +75,7 @@ form{display:grid;gap:16px}.end{display:flex;justify-content:flex-end;flex-wrap:
 <p class="err" role="alert"></p><button class="p" id="c-go"></button><button class="t" type="button" id="toLogin">Wróć do logowania</button><button class="t m" type="button" id="toAdmin">Uruchamiam konto administratora</button></form>
 <div id="fw" hidden><h1>Prośba wysłana</h1><p style="margin:14px 0">Jeśli administrator dodał Twój numer, zobaczy teraz Twoją prośbę. Gdy nada Ci dostęp, zalogujesz się numerem telefonu i tym hasłem.</p><button class="p" id="fwb">Wróć do logowania</button></div>
 </div></div>
-<div id="app" hidden><header><div class="w"><div class="bar"><b id="flat"></b><button id="out">Wyloguj</button></div><div class="hero" id="hero"></div></div></header>
+<div id="app" hidden><header><div class="w"><div class="bar"><b id="flat"></b><button class="t" id="out">Wyloguj</button></div><div class="hero" id="hero"></div></div></header>
 <main class="w" id="main"></main><nav aria-label="Widoki"><div class="w" id="tabs"></div></nav></div>
 <dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status" hidden></div>
 <script src="supabase.js"></script>
@@ -122,13 +121,13 @@ function showLogin(){S=null;$('#app').hidden=true;$('#login').hidden=false}
 
 const status=c=>{if(c.left<=0)return`<span class="tag o">Zapłacone${c.pays.length?' '+esc(day(c.pays.at(-1).paid_on)):''}</span>`;const n=diff(c.due_date);
  return(n<0?`<span class="tag b">${days(-n)} po terminie</span>`:`<span class="tag">Termin: ${n===0?'dziś':esc(day(c.due_date))}</span>`)+(c.pays.length?` <span class="tag">Zostało ${zl(c.left)}</span>`:'')};
-const span=b=>{const y=b.period_from.slice(0,4)===b.period_to.slice(0,4);return(y?day(b.period_from):day(b.period_from)+' '+b.period_from.slice(0,4))+' – '+day(b.period_to)+' '+b.period_to.slice(0,4)};
+const sd=(t,y)=>D(t).toLocaleDateString('pl-PL',{day:'numeric',month:'short',...(y?{year:'numeric'}:{})}),span=b=>sd(b.period_from,b.period_from.slice(0,4)!==b.period_to.slice(0,4))+' – '+sd(b.period_to,true);
 const what=c=>c.kind==='rent'?'Czynsz, '+mon(c.period):'Prąd, '+(c.bill?span(c.bill):mon(c.period));
 const share=c=>{const n=c.bill?Math.round(c.bill.amount/c.amount):0;return n===2?'połowa':'część'};
-const charge=(c,o=S.owner)=>`<div class="row"><div><b>${o?esc(P(c.person_id))+'. ':''}${esc(what(c))}</b><br>${status(c)}</div><div class="amt">${zl(c.amount)}</div>${o?`<div class="act">${c.left>0?`<button class="p" data-a="pay" data-id="${esc(c.id)}">Zapisz wpłatę</button><button data-a="remind" data-id="${esc(c.id)}">Kopiuj przypomnienie</button>`:''}<button class="t" data-a="charge" data-id="${esc(c.id)}">Szczegóły</button></div>`:''}</div>`;
+const charge=(c,o=S.owner,w=true)=>`<div class="row"><div><b>${esc(P(c.person_id))}</b><br>${w?`<span class="m">${esc(what(c))}</span><br>`:''}${status(c)}</div><div class="amt">${zl(c.amount)}</div>${o?`<div class="act">${c.left>0?`<button data-a="pay" data-id="${esc(c.id)}">Zapisz wpłatę</button><button class="t" data-a="remind" data-id="${esc(c.id)}">Przypomnij</button>`:''}<button class="t" data-a="charge" data-id="${esc(c.id)}">Szczegóły</button></div>`:''}</div>`;
 const modeT=c=>c.mode==='rotation'?`Kolej: ${c.assignee_id?P(c.assignee_id):'nikt'}`:c.mode==='fixed'?`Robi: ${c.assignee_id?P(c.assignee_id):'nikt nie jest przypisany'}`:'Kto pierwszy, ten robi';
 const every=n=>n===1?'codziennie':n===7?'co tydzień':n===14?'co 2 tygodnie':n===30?'co miesiąc':'co '+n+' dni';
-const chore=c=>{const n=diff(c.next_due);return`<div class="row"><div><b>${esc(c.name)}</b><br><span class="tag ${n<0?'b':''}">${n<0?days(-n)+' po terminie':n===0?'Na dziś':n===1?'Na jutro':'Do '+esc(day(c.next_due))}</span> <span class="m">${esc(modeT(c))}, ${every(c.interval_days)}</span></div><div>${S.owner?`<button class="t" data-a="chore" data-id="${esc(c.id)}">Edytuj</button>`:''}<button class="${S.owner||c.assignee_id===S.me.id||c.mode==='anyone'?'p':''}" data-a="done" data-id="${esc(c.id)}">Zrobione</button></div></div>`};
+const chore=c=>{const n=diff(c.next_due);return`<div class="row"><div><b>${esc(c.name)}</b><br><span class="tag ${n<0?'b':''}">${n<0?days(-n)+' po terminie':n===0?'Na dziś':n===1?'Na jutro':'Do '+esc(day(c.next_due))}</span> <span class="m">${esc(modeT(c))}, ${every(c.interval_days)}</span></div><div>${S.owner?`<button class="t" data-a="chore" data-id="${esc(c.id)}">Edytuj</button>`:''}<button class="${!S.owner&&c.assignee_id===S.me.id?'p':''}" data-a="done" data-id="${esc(c.id)}">Zrobione</button></div></div>`};
 const sec=(t,b,h='')=>`<section><div class="hd"><h2>${t}</h2>${h}</div>${b}</section>`,empty=t=>`<p class="empty">${t}</p>`;
 const hero=(h,p,x='')=>$('#hero').innerHTML=`<div><h1>${h}</h1><p>${p}</p></div>${x}`;
 
@@ -138,13 +137,13 @@ dzis(){const u=unpaid(),late=u.filter(c=>diff(c.due_date)<0),ch=S.chores.filter(
  `<div class="duo">${residents().map(p=>`<div><span>${esc(p.name)}</span><strong>${zl(sum(u.filter(c=>c.person_id===p.id)))}</strong></div>`).join('')}</div>`);
  return asks()+sec('Czeka na wpłatę',u.map(c=>charge(c)).join('')||empty('Brak zaległości. Nowy czynsz naliczy się sam 1. dnia miesiąca.'))+sec('Obowiązki na najbliższy tydzień',ch.map(chore).join('')||empty('Przez najbliższe 7 dni nic nie wypada.'))},
 czynsz(){const l=S.charges.filter(c=>c.kind==='rent'&&c.period===month),tot=l.reduce((a,c)=>a+cents(c.amount),0)/100;
- hero(esc(mon(month)),l.length?`Wpłynęło ${zl((cents(tot)-cents(sum(l)))/100)} z ${zl(tot)}`:'Brak naliczeń w tym miesiącu',`<div class="act"><button data-a="m" data-n="-1" style="background:#ffffff1f">Poprzedni miesiąc</button><button data-a="m" data-n="1" style="background:#ffffff1f" ${month>=today().slice(0,8)+'01'?'disabled':''}>Następny miesiąc</button></div>`);
+ hero(esc(mon(month)),l.length?`Wpłynęło ${zl((cents(tot)-cents(sum(l)))/100)} z ${zl(tot)}`:'Brak naliczeń w tym miesiącu',`<div class="act"><button data-a="m" data-n="-1">Poprzedni miesiąc</button><button data-a="m" data-n="1" ${month>=today().slice(0,8)+'01'?'disabled':''}>Następny miesiąc</button></div>`);
  const ms=[...Array(12)].map((_,i)=>addM(today(),i-11)),who=S.people.filter(p=>p.role==='resident'&&(p.active||S.charges.some(c=>c.person_id===p.id&&c.kind==='rent')));
  return sec('Czynsz w tym miesiącu',l.map(c=>charge(c)).join('')||empty('Czynsz nalicza się sam od miesiąca ustawionego przy mieszkańcu.'))
- +sec('Ostatnie 12 miesięcy',who.map(p=>`<p style="margin-top:16px"><b>${esc(p.name)}</b></p><div class="hist">${ms.map(m=>{const c=S.charges.find(c=>c.kind==='rent'&&c.person_id===p.id&&c.period===m),k=!c?'':c.left<=0?'o':diff(c.due_date)<0?'b':'s',t=!c?'brak naliczenia':c.left<=0?'zapłacone':diff(c.due_date)<0?'po terminie':'czeka na wpłatę';return`<span class="${k}" title="${esc(mon(m))}: ${t}" aria-label="${esc(mon(m))}: ${t}">${D(m).toLocaleDateString('pl-PL',{month:'short'})}</span>`}).join('')}</div>`).join('')+'<p class="m" style="margin-top:12px">Zielony: zapłacone. Żółty: czeka. Czerwony: po terminie. Szary: brak naliczenia.</p>')},
+ +sec('Ostatnie 12 miesięcy',who.map(p=>`<p style="margin-top:16px"><b>${esc(p.name)}</b></p><div class="hist">${ms.map(m=>{const c=S.charges.find(c=>c.kind==='rent'&&c.person_id===p.id&&c.period===m),k=!c?'':c.left<=0?'o':diff(c.due_date)<0?'b':'s',t=!c?'brak naliczenia':c.left<=0?'zapłacone':diff(c.due_date)<0?'po terminie':'czeka na wpłatę';return`<span class="${k}" title="${esc(mon(m))}: ${t}" aria-label="${esc(mon(m))}: ${t}">${D(m).toLocaleDateString('pl-PL',{month:'short'})}</span>`}).join('')}</div>`).join('')+'<p class="m" style="margin-top:12px">Wypełniony: zapłacone. Obramowany: czeka. Czerwony: po terminie. Blady: brak naliczenia.</p>')},
 prad(){const l=S.charges.filter(c=>c.kind==='electricity'),u=l.filter(c=>c.left>0),n=residents().length;
- hero(u.length?zl(sum(u))+' za prąd':'Prąd rozliczony',n===2?'Każdy rachunek dzieli się po połowie':`Każdy rachunek dzieli się po równo na ${n} os.`,`<div class="act"><button data-a="bill" style="background:var(--sun);color:#10292c">Dodaj rachunek</button></div>`);
- return S.bills.slice().reverse().map(b=>sec(esc(span(b)),`<p class="m" style="margin-bottom:10px">Cały rachunek: <b style="color:var(--ink)">${zl(b.amount)}</b></p>`+l.filter(c=>c.bill_id===b.id).map(c=>charge(c)).join(''),`<button class="t d" data-a="delbill" data-id="${esc(b.id)}">Usuń rachunek</button>`)).join('')||sec('Rachunki',empty('Dodaj rachunek: wpisz kwotę i okres, a aplikacja podzieli go i pokaże każdemu jego część.'))},
+ hero(u.length?zl(sum(u))+' za prąd':'Prąd rozliczony',n===2?'Każdy rachunek dzieli się po połowie':`Każdy rachunek dzieli się po równo na ${n} os.`,`<div class="act"><button class="p" data-a="bill">Dodaj rachunek</button></div>`);
+ return S.bills.slice().reverse().map(b=>sec(esc(span(b)),`<p class="m" style="margin-bottom:10px">Cały rachunek: <b style="color:var(--ink)">${zl(b.amount)}</b></p>`+l.filter(c=>c.bill_id===b.id).map(c=>charge(c,true,false)).join(''),`<button class="t d" data-a="delbill" data-id="${esc(b.id)}" aria-label="Usuń rachunek">Usuń</button>`)).join('')||sec('Rachunki',empty('Dodaj rachunek: wpisz kwotę i okres, a aplikacja podzieli go i pokaże każdemu jego część.'))},
 obow(){const a=S.chores.filter(c=>c.active),late=a.filter(c=>diff(c.next_due)<0),mine=a.filter(c=>c.assignee_id===S.me.id&&diff(c.next_due)<=7),since=Date.now()-30*864e5;
  hero(S.owner?(late.length?`Zaległe obowiązki: ${late.length}`:'Obowiązki na bieżąco'):(mine.length?`Twoja kolej: ${mine.length}`:'Nic na Ciebie nie czeka'),S.owner?'Każdy mieszkaniec odhacza swoje z telefonu':mine.length?mine.map(c=>esc(c.name)).join(', '):'W najbliższych 7 dniach nie masz dyżuru');
  const soon=a.filter(c=>diff(c.next_due)<=7),later=a.filter(c=>diff(c.next_due)>7),who=S.people.filter(p=>p.active&&(p.role==='resident'||S.log.some(l=>l.person_id===p.id))),cnt=who.map(p=>S.log.filter(l=>l.person_id===p.id&&new Date(l.done_at)>since).length),mx=Math.max(1,...cnt),seen=new Set();
