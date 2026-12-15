@@ -10,14 +10,14 @@
 <meta name="apple-mobile-web-app-title" content="Mieszkanie">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
-<link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font.woff2?v=2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Dom;src:url(font-ext.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
-@font-face{font-family:Dom;src:url(font.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Archivo;src:url(font-ext.woff2?v=2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:Archivo;src:url(font.woff2?v=2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{color-scheme:light dark;--k:#18202b;--bg:light-dark(#fff,#171b22);--ink:light-dark(#18202b,#eef1f5);--mut:light-dark(#5d6774,#a2acb9);--line:light-dark(#e3e7ec,#2d343f);--edge:light-dark(#87919e,#727d8c);--soft:light-dark(#f2f4f7,#222832);--bad:light-dark(#b81d12,#ff9d90);--c:#c9d0d9}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.4 Dom,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.4 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 h1,h2,p{margin:0}h1{font-size:clamp(34px,9.4vw,50px);line-height:1;font-weight:700;letter-spacing:-.03em;text-wrap:balance}h2{font-size:21px;line-height:1.2;font-weight:700;letter-spacing:-.01em}b,strong{font-weight:700}
 svg.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 button,input,select{font:inherit;color:inherit}
@@ -39,7 +39,7 @@ nav .w{display:flex;padding-inline:4px}nav button{flex:1 1 0;background:none;bor
 nav button[aria-current]{color:var(--ink)}nav button[aria-current] svg{stroke-width:2.6}nav button[aria-current] .f{fill:#ffd24a;stroke:light-dark(#18202b,#ffd24a)}
 @media(min-width:760px){nav{order:-1;top:0;bottom:auto;border:0;border-bottom:1px solid var(--line)}nav .w{padding-inline:20px;gap:26px}nav button{flex:none;display:flex;align-items:center;gap:8px;font-size:16px}}
 #seg{display:flex;gap:4px;background:var(--soft);border-radius:14px;padding:4px;margin-bottom:26px}#seg button{flex:1;background:none;min-height:44px;border-radius:11px;color:var(--mut)}#seg button[aria-current]{background:var(--bg);color:var(--ink)}
-nav button{position:relative}nav em{position:absolute;top:5px;left:calc(50% + 7px);min-width:19px;height:19px;border-radius:10px;background:var(--bad);color:var(--bg);font:700 12px/19px Dom,sans-serif;text-align:center;padding:0 5px}@media(min-width:760px){nav em{position:static}}
+nav button{position:relative}nav em{position:absolute;top:5px;left:calc(50% + 7px);min-width:19px;height:19px;border-radius:10px;background:var(--bad);color:var(--bg);font:700 12px/19px Archivo,sans-serif;text-align:center;padding:0 5px}@media(min-width:760px){nav em{position:static}}
 textarea{resize:vertical;min-height:96px;font-family:inherit;line-height:1.4}
 .it{width:100%;padding-inline:0;background:none;border-radius:0;font-weight:400;font-size:17px;text-align:start;line-height:1.35}.it>span:not(.av):not(:last-child){flex:1}.it>span:last-child{white-space:nowrap;font-weight:700;display:flex;align-items:center;gap:4px}.it .i{width:18px;height:18px}.it .av .i{width:20px;height:20px}.st{font-size:15px;font-weight:600;color:var(--mut)}.st.new{color:var(--ink)}
 .sum{background:var(--soft);border-radius:22px;padding:6px 20px}.sum div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-block:12px}.sum div+div{border-top:1px solid var(--line)}.sum .neg{color:var(--bad)}.sum strong{white-space:nowrap;font-size:30px;letter-spacing:-.025em;line-height:1.05}
@@ -74,6 +74,19 @@ form{display:grid;gap:16px}dialog .set{order:2;border-top:0}dialog .set button:l
 #toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:13px 18px;border-radius:14px;font-weight:600;z-index:20;width:max-content;max-width:90vw}
 #login{min-height:100dvh;display:grid;grid-template-rows:auto 1fr}#login>svg{width:100%;height:clamp(170px,30dvh,280px);display:block}#login>div{width:min(400px,100%);margin:0 auto;padding:30px 20px}#login button{min-height:52px}#login h1{font-size:38px}
 @media(max-width:340px){nav button{font-size:11.5px}}
+/* Plakat: pelne pola koloru od krawedzi do krawedzi, wielkie kwoty */
+:root{--g:20px;--slab:light-dark(#18202b,#28313e)}
+h1{font-weight:800;font-stretch:112%;letter-spacing:-.045em;font-size:clamp(32px,9vw,52px)}h2{font-weight:800;font-stretch:108%;letter-spacing:-.025em;font-size:20px}dialog h2{font-size:24px}
+button,.empty,.say,.file,#toast,dialog img,input:not([type=checkbox]):not([type=radio]),select,textarea{border-radius:4px}#seg{border-radius:4px}#seg button{border-radius:3px}.ring{border-radius:50%}nav button,.line,.it,.in,.set button{border-radius:0}dialog{border-radius:8px}
+.pans{gap:0;margin-inline:calc(var(--g)*-1)}.pans>.empty{margin-inline:var(--g)}
+.pan{border-radius:0;padding:24px var(--g) 18px;--lt:color-mix(in srgb,var(--c) 62%,#fff)}
+.ph{display:block;margin-bottom:18px}.ph b{display:block;font-size:18px}.ph strong{display:block;margin-top:2px;font-size:clamp(46px,15vw,62px);font-weight:800;font-stretch:88%;letter-spacing:-.05em;line-height:.95}
+.ch.pan{padding:24px var(--g);align-items:end}.ch.pan b{font-size:clamp(34px,10vw,44px);font-weight:800;font-stretch:88%;letter-spacing:-.045em;line-height:1;margin-bottom:8px}.ch.pan+.ch.pan{border-top:2px solid #18202b}
+.split{border-radius:0;margin-inline:calc(var(--g)*-1);gap:0}.split>*{padding:20px var(--g);min-height:150px}.split strong{font-size:clamp(32px,9.5vw,42px);font-weight:800;font-stretch:85%;letter-spacing:-.045em;line-height:1;margin-bottom:4px}
+.sum{--bad:#ff6f61;--ink:#fff;--mut:#b5bec9;--line:#ffffff2b;background:var(--slab);color:#fff;border-radius:0;margin-inline:calc(var(--g)*-1);padding:8px var(--g)}.sum strong{font-size:44px;font-weight:800;font-stretch:88%;letter-spacing:-.05em;line-height:1}
+.cal{gap:2px}.cal div{border-radius:0}.share{border-radius:0;margin-inline:calc(var(--g)*-1);height:88px;gap:0}.share div{font-size:40px;font-weight:800;font-stretch:88%;letter-spacing:-.04em}.cats i{border-radius:0}
+@media(min-width:760px){.pans,.split,.sum,.share{margin-inline:0}.pan{--g:24px}.pans.two{grid-auto-rows:1fr}}
+@media(max-width:600px){dialog{border-radius:8px 8px 0 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
