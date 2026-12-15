@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Nasze mieszkanie</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b4a52">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mieszkanie">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a1c);--ink:light-dark(#10292c,#eaf4f3);--mut:light-dark(#566b6d,#9db4b5);--line:light-dark(#dbe5e4,#25393c);--soft:light-dark(#f0f6f4,#142629);--top:light-dark(#0b4a52,#083a41);--btn:light-dark(#0b4a52,#ffd35c);--onbtn:light-dark(#fff,#10292c);--sun:#ffd35c;--bad:light-dark(#b8321a,#ff9b82);--badbg:light-dark(#fde8e2,#45211a);--ok:light-dark(#176a43,#7fd9a8);--okbg:light-dark(#dff3e7,#153a29)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,7vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.02em}h2{font-size:21px;line-height:1.2;font-weight:700}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:12px;padding:8px 16px;font-weight:600;background:var(--soft);cursor:pointer}
+button.p{background:var(--btn);color:var(--onbtn)}button.t{background:none;padding-inline:8px;text-decoration:underline;text-underline-offset:3px}button.d{color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+label{display:block;font-weight:600;font-size:15px}
+input:not([type=checkbox]):not([type=radio]),select{display:block;width:100%;min-height:48px;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--bg);font-size:16px;font-weight:500}
+.ck{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:500}.ck input{width:22px;height:22px;flex:none;accent-color:#0b7a80}
+.m{color:var(--mut);font-size:14px}
+.w{max-width:960px;margin:auto;padding-inline:max(18px,env(safe-area-inset-left))}
+header{background:var(--top);color:#fff;padding-top:env(safe-area-inset-top)}
+header .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+header .bar b{font-size:17px;overflow-wrap:anywhere}header button{background:none;color:#fff}
+.hero{padding-block:14px 28px;display:grid;gap:18px}.hero p{color:#cfe3e2}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.duo div{background:#ffffff14;border-radius:14px;padding:12px 14px}.duo span{display:block;color:#cfe3e2;font-size:14px}.duo strong{font-size:22px;line-height:1.25}
+nav{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav .w{display:flex;padding-inline:4px}nav button{flex:1 1 auto;background:none;border-radius:0;padding:8px 2px;min-height:58px;font-size:13px;color:var(--mut);border-top:3px solid transparent}
+nav button[aria-current]{color:var(--ink);border-top-color:var(--bad);font-weight:700}
+#app{min-height:100dvh;display:flex;flex-direction:column}main{flex:1;width:100%;padding-block:28px 48px}
+@media(min-width:760px){nav{order:1;position:sticky;top:0;bottom:auto;border:0;border-bottom:1px solid var(--line)}header{order:0}main{order:2}nav button{font-size:15px;border-top:0;border-bottom:3px solid transparent}nav button[aria-current]{border-bottom-color:var(--bad)}}
+section+section{margin-top:40px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding-block:14px;border-top:1px solid var(--line)}
+.row b{overflow-wrap:anywhere}.row .amt{font-size:19px;font-weight:700;text-align:right;white-space:nowrap}
+.act{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:7px;padding:2px 8px;background:var(--soft)}.tag.b{background:var(--badbg);color:var(--bad)}.tag.o{background:var(--okbg);color:var(--ok)}
+.empty{background:var(--soft);border-radius:16px;padding:20px}
+.bars{display:grid;gap:10px}.bars>div{display:grid;grid-template-columns:minmax(80px,auto) minmax(0,1fr) auto;gap:12px;align-items:center}.bars i{display:block;height:14px;border-radius:5px;background:#11838a;min-width:3px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.hist{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;margin-top:8px}.hist span{border-radius:6px;text-align:center;font-size:13px;line-height:34px;background:var(--soft);color:var(--mut);overflow:hidden}.hist .o{background:var(--okbg);color:var(--ok);font-weight:700}.hist .b{background:var(--badbg);color:var(--bad);font-weight:700}.hist .s{background:var(--sun);color:#10292c;font-weight:700}
+@media(max-width:480px){.hist{grid-template-columns:repeat(6,minmax(0,1fr))}}
+dialog{border:0;border-radius:22px;padding:22px;width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#04191ccc}
+form{display:grid;gap:16px}.end{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px}.err{color:var(--bad);font-weight:600}.err:empty{display:none}
+.code{font-size:clamp(22px,7vw,30px);font-weight:800;letter-spacing:.04em;background:var(--sun);color:#10292c;border-radius:14px;padding:14px;text-align:center;user-select:all}
+#toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:600;z-index:20;width:max-content;max-width:90vw}
+#login{min-height:100dvh;background:var(--top);color:#fff;display:grid;align-content:center;padding:24px 18px}
+#login>div{width:min(400px,100%);margin:auto;display:grid;gap:24px}#login input{color:var(--ink)}#login .p{background:var(--sun);color:#10292c}#login .t{color:#fff}#login .err{color:#ffc2b3}#login .m{color:#cfe3e2}
+#login svg{width:100%;height:auto;display:block}
+@media(max-width:370px){nav button{font-size:12px;letter-spacing:-.02em;padding-inline:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<meta name="description" content="Wspólna aplikacja mieszkania: czynsz, prąd i obowiązki."></head>
+<body>
+<div id="login" hidden><div>
+<svg viewBox="0 0 400 150" role="img" aria-label="Kamienica z zapalonymi oknami"><path fill="#083a41" d="M0 150V70h70V45h70v105z"/><path fill="#127078" d="M140 150V28l70-24 70 24v122z"/><path fill="#0d5c64" d="M280 150V56h60v22h60v72z"/><g fill="#ffd35c"><path d="M160 44h24v28h-24zM236 44h24v28h-24zM160 88h24v28h-24zM20 88h18v22H20zM300 74h18v22h-18zM360 96h18v22h-18z"/></g><g fill="#083a41"><path d="M198 44h24v28h-24zM236 88h24v28h-24zM92 64h18v22H92zM300 112h18v22h-18z"/><path d="M196 150v-40a14 14 0 0 1 28 0v40z"/></g><circle cx="219" cy="130" r="2.5" fill="#ffd35c"/></svg>
+<form id="fl"><h1>Nasze mieszkanie</h1>
+<label>Numer telefonu<input id="l-phone" type="tel" inputmode="tel" autocomplete="username" required></label>
+<label>Hasło<input id="l-pass" type="password" autocomplete="current-password" required></label>
+<p class="err" role="alert"></p><button class="p">Zaloguj się</button><button class="t" type="button" id="toNew">Pierwszy raz? Ustaw hasło</button></form>
+<form id="fc" hidden><h1>Ustaw hasło</h1><p class="m" id="c-info"></p>
+<label id="c-codeL" hidden>Jednorazowy kod administratora<input id="c-code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX"></label>
+<label>Numer telefonu<input id="c-phone" type="tel" inputmode="tel" autocomplete="username" required></label>
+<label>Nowe hasło (min. 8 znaków)<input id="c-pass" type="password" autocomplete="new-password" minlength="8" maxlength="72" required></label>
+<label>Powtórz hasło<input id="c-pass2" type="password" autocomplete="new-password" required></label>
+<p class="err" role="alert"></p><button class="p" id="c-go"></button><button class="t" type="button" id="toLogin">Wróć do logowania</button><button class="t m" type="button" id="toAdmin">Uruchamiam konto administratora</button></form>
+<div id="fw" hidden><h1>Prośba wysłana</h1><p style="margin:14px 0">Jeśli administrator dodał Twój numer, zobaczy teraz Twoją prośbę. Gdy nada Ci dostęp, zalogujesz się numerem telefonu i tym hasłem.</p><button class="p" id="fwb">Wróć do logowania</button></div>
+</div></div>
+<div id="app" hidden><header><div class="w"><div class="bar"><b id="flat"></b><button id="out">Wyloguj</button></div><div class="hero" id="hero"></div></div></header>
+<main class="w" id="main"></main><nav aria-label="Widoki"><div class="w" id="tabs"></div></nav></div>
+<dialog id="dlg" aria-labelledby="dt"></dialog><div id="toast" role="status" hidden></div>
+<script src="supabase.js"></script>
+<script>
+{
+const URL_='https://mzzkzmpgcclkvyyybupb.supabase.co',KEY='sb_publishable_4THmeizEtV03WFbg8ocGDQ_Ud2L7gFC'; // klucz publiczny; dostępu pilnują reguły w bazie
+const sb=supabase.createClient(URL_,KEY);
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('pl-PL',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:'always'}),n0=new Intl.NumberFormat('pl-PL',{maximumFractionDigits:2,useGrouping:'always'});
+const zl=v=>nf.format(v).replace(/,00$/,'')+' zł',num=v=>{const s=String(v).replace(/\s/g,'').replace(',','.');return s===''?NaN:Number(s)};
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>iso(new Date()),D=s=>new Date(s+'T12:00:00');
+const diff=s=>Math.round((D(s)-D(today()))/864e5);
+const day=s=>D(s).toLocaleDateString('pl-PL',{day:'numeric',month:'long'}),mon=s=>D(s).toLocaleDateString('pl-PL',{month:'long',year:'numeric'});
+const days=n=>n===1?'1 dzień':n+' dni',cents=v=>Math.round(v*100);
+const addM=(s,n)=>{const d=D(s);d.setDate(1);d.setMonth(d.getMonth()+n);return iso(d)};
+let S=null,tab='dzis',month=today().slice(0,8)+'01',busy=false;
+
+const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3500)};
+const msg=e=>/Failed to fetch|NetworkError|Load failed/i.test(e?.message||'')?'Brak połączenia. Spróbuj ponownie.':(e?.message||'Coś poszło nie tak.');
+const ok=async q=>{const{data,error}=await q;if(error)throw error;return data};
+const all=(t,o)=>ok(sb.from(t).select('*').order(o||'id',{ascending:t!=='chore_log'}).limit(1000));
+
+async function load(){
+ const{data:{session}}=await sb.auth.getSession();if(!session)return showLogin();
+ const people=await all('people','name'),me=people.find(p=>p.user_id===session.user.id);
+ if(!me){await sb.auth.signOut({scope:'local'});showLogin();$('#fl .err').textContent='Administrator nie nadał jeszcze dostępu do tego konta. Spróbuj później.';return}
+ const owner=me.role==='owner';if(owner)await ok(sb.rpc('ensure_rent'));
+ const[access,settings,chores,log,charges,payments,leases,meters,readings]=await Promise.all([all('access','person_id'),all('settings'),all('chores','next_due'),all('chore_log'),all('charges','due_date'),all('payments','paid_on'),owner?all('leases','person_id'):[],owner?all('meters','name'):[],owner?all('readings','read_on'):[]]);
+ for(const c of charges){c.pays=payments.filter(p=>p.charge_id===c.id);c.left=Math.max(0,(cents(c.amount)-c.pays.reduce((a,p)=>a+cents(p.amount),0))/100)}
+ const nm=c=>people.find(p=>p.id===c.person_id)?.name||'';charges.sort((a,b)=>a.due_date.localeCompare(b.due_date)||nm(a).localeCompare(nm(b),'pl'));
+ S={access,me,owner,people,set:settings[0],chores,log,charges,leases,meters,readings};
+ if(!tabs().some(t=>t[0]===tab))tab=tabs()[0][0];
+ $('#login').hidden=true;$('#app').hidden=false;draw();
+}
+const tabs=()=>S.owner?[['dzis','Dziś'],['czynsz','Czynsz'],['prad','Prąd'],['obow','Obowiązki'],['ludzie','Mieszkanie']]:[['obow','Obowiązki'],...(S.set.residents_see_own?[['moje','Płatności']]:[]),['konto','Konto']];
+const X=id=>S.access.find(a=>a.person_id===id),ph=t=>t?.startsWith('+48')?t.slice(3).replace(/(...)(...)(...)/,'$1 $2 $3'):t||'';
+const ask=()=>S.people.filter(p=>p.active&&X(p.id)?.pending_user).map(p=>`<div class="row"><div><b>${esc(p.name)} prosi o dostęp</b><br><span class="m">${esc(ph(X(p.id).phone))}, ${new Date(X(p.id).requested_at).toLocaleString('pl-PL',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Upewnij się, że to naprawdę ta osoba.</span></div><div class="act"><button class="p" data-a="approve" data-id="${esc(p.id)}">Nadaj dostęp</button><button class="d" data-a="reset" data-id="${esc(p.id)}">Odrzuć</button></div></div>`).join('');
+const asks=()=>{const a=ask();return a?sec('Prośby o dostęp',a):''};
+const P=id=>S.people.find(p=>p.id===id)?.name||'ktoś',residents=()=>S.people.filter(p=>p.role==='resident'&&p.active);
+const sum=a=>a.reduce((x,c)=>x+cents(c.left),0)/100,unpaid=()=>S.charges.filter(c=>c.left>0);
+function showLogin(){S=null;$('#app').hidden=true;$('#login').hidden=false}
+
+const status=c=>{if(c.left<=0)return`<span class="tag o">Zapłacone${c.pays.length?' '+esc(day(c.pays.at(-1).paid_on)):''}</span>`;const n=diff(c.due_date);
+ return(n<0?`<span class="tag b">${days(-n)} po terminie</span>`:`<span class="tag">Termin: ${n===0?'dziś':esc(day(c.due_date))}</span>`)+(c.pays.length?` <span class="tag">Zostało ${zl(c.left)}</span>`:'')};
+const what=c=>c.kind==='rent'?'Czynsz, '+mon(c.period):`Prąd, ${mon(c.period)}`;
+const charge=(c,o=S.owner)=>`<div class="row"><div><b>${o?esc(P(c.person_id))+'. ':''}${esc(what(c))}</b><br>${status(c)}${c.kwh!=null?` <span class="m">${n0.format(c.kwh)} kWh</span>`:''}</div><div class="amt">${zl(c.amount)}</div>${o?`<div class="act">${c.left>0?`<button class="p" data-a="pay" data-id="${esc(c.id)}">Zapisz wpłatę</button><button data-a="remind" data-id="${esc(c.id)}">Kopiuj przypomnienie</button>`:''}<button class="t" data-a="charge" data-id="${esc(c.id)}">Szczegóły</button></div>`:''}</div>`;
+const modeT=c=>c.mode==='rotation'?`Kolej: ${c.assignee_id?P(c.assignee_id):'nikt'}`:c.mode==='fixed'?`Robi: ${c.assignee_id?P(c.assignee_id):'nikt nie jest przypisany'}`:'Kto pierwszy, ten robi';
+const every=n=>n===1?'codziennie':n===7?'co tydzień':n===14?'co 2 tygodnie':n===30?'co miesiąc':'co '+n+' dni';
+const chore=c=>{const n=diff(c.next_due);return`<div class="row"><div><b>${esc(c.name)}</b><br><span class="tag ${n<0?'b':''}">${n<0?days(-n)+' po terminie':n===0?'Na dziś':n===1?'Na jutro':'Do '+esc(day(c.next_due))}</span> <span class="m">${esc(modeT(c))}, ${every(c.interval_days)}</span></div><div>${S.owner?`<button class="t" data-a="chore" data-id="${esc(c.id)}">Edytuj</button>`:''}<button class="${S.owner||c.assignee_id===S.me.id||c.mode==='anyone'?'p':''}" data-a="done" data-id="${esc(c.id)}">Zrobione</button></div></div>`};
+const sec=(t,b,h='')=>`<section><div class="hd"><h2>${t}</h2>${h}</div>${b}</section>`,empty=t=>`<p class="empty">${t}</p>`;
+const hero=(h,p,x='')=>$('#hero').innerHTML=`<div><h1>${h}</h1><p>${p}</p></div>${x}`;
+
+const V={
+dzis(){const u=unpaid(),late=u.filter(c=>diff(c.due_date)<0),ch=S.chores.filter(c=>c.active&&diff(c.next_due)<=7);
+ hero(u.length?zl(sum(u))+' do zapłaty':'Wszystko zapłacone',late.length?`W tym ${zl(sum(late))} po terminie`:u.length?'Nic nie jest po terminie':'Nikt nie zalega z czynszem ani prądem',
+ `<div class="duo">${residents().map(p=>`<div><span>${esc(p.name)}</span><strong>${zl(sum(u.filter(c=>c.person_id===p.id)))}</strong></div>`).join('')}</div>`);
+ return asks()+sec('Czeka na wpłatę',u.map(c=>charge(c)).join('')||empty('Brak zaległości. Nowy czynsz naliczy się sam 1. dnia miesiąca.'))+sec('Obowiązki na najbliższy tydzień',ch.map(chore).join('')||empty('Przez najbliższe 7 dni nic nie wypada.'))},
+czynsz(){const l=S.charges.filter(c=>c.kind==='rent'&&c.period===month),tot=l.reduce((a,c)=>a+cents(c.amount),0)/100;
+ hero(esc(mon(month)),l.length?`Wpłynęło ${zl((cents(tot)-cents(sum(l)))/100)} z ${zl(tot)}`:'Brak naliczeń w tym miesiącu',`<div class="act"><button data-a="m" data-n="-1" style="background:#ffffff1f">Poprzedni miesiąc</button><button data-a="m" data-n="1" style="background:#ffffff1f" ${month>=today().slice(0,8)+'01'?'disabled':''}>Następny miesiąc</button></div>`);
+ const ms=[...Array(12)].map((_,i)=>addM(today(),i-11)),who=S.people.filter(p=>p.role==='resident'&&(p.active||S.charges.some(c=>c.person_id===p.id&&c.kind==='rent')));
+ return sec('Czynsz w tym miesiącu',l.map(c=>charge(c)).join('')||empty('Czynsz nalicza się sam od miesiąca ustawionego przy mieszkańcu.'))
+ +sec('Ostatnie 12 miesięcy',who.map(p=>`<p style="margin-top:16px"><b>${esc(p.name)}</b></p><div class="hist">${ms.map(m=>{const c=S.charges.find(c=>c.kind==='rent'&&c.person_id===p.id&&c.period===m),k=!c?'':c.left<=0?'o':diff(c.due_date)<0?'b':'s',t=!c?'brak naliczenia':c.left<=0?'zapłacone':diff(c.due_date)<0?'po terminie':'czeka na wpłatę';return`<span class="${k}" title="${esc(mon(m))}: ${t}" aria-label="${esc(mon(m))}: ${t}">${D(m).toLocaleDateString('pl-PL',{month:'short'})}</span>`}).join('')}</div>`).join('')+'<p class="m" style="margin-top:12px">Zielony: zapłacone. Żółty: czeka. Czerwony: po terminie. Szary: brak naliczenia.</p>')},
+prad(){const l=S.charges.filter(c=>c.kind==='electricity'),u=l.filter(c=>c.left>0),s=S.set;
+ hero(u.length?zl(sum(u))+' za prąd':'Prąd rozliczony',s.kwh_price==null?'Ustaw cenę za kWh, żeby rozliczać odczyty':`Cena ${String(s.kwh_price).replace('.',',')} zł za kWh${+s.elec_fixed?`, opłata stała ${zl(s.elec_fixed)} przy każdym odczycie`:''}`,`<div class="act"><button data-a="price" style="background:var(--sun);color:#10292c">${s.kwh_price==null?'Ustaw cenę prądu':'Zmień cenę prądu'}</button></div>`);
+ return sec('Liczniki',S.meters.filter(m=>m.active).map(m=>{const r=S.readings.filter(r=>r.meter_id===m.id),x=r.at(-1),us=r.filter(r=>r.usage_kwh!=null).slice(-6),mx=Math.max(1,...us.map(r=>+r.usage_kwh));
+ return`<div class="row"><div><b>${esc(m.name)}</b><br><span class="m">${x?`${n0.format(x.value)} kWh, odczyt ${esc(day(x.read_on))}`:'Brak odczytu początkowego'}. ${m.person_id?'Płaci '+esc(P(m.person_id)):'Dzielony po równo'}</span></div><button class="p" data-a="read" data-id="${esc(m.id)}">${x?'Dodaj odczyt':'Stan początkowy'}</button>${us.length?`<div class="bars" style="grid-column:1/-1">${us.map(r=>`<div><span class="m">${esc(day(r.read_on))}</span><i style="width:${r.usage_kwh/mx*100}%"></i><span>${n0.format(r.usage_kwh)} kWh</span></div>`).join('')}</div>`:''}${x?`<div class="act"><button class="t d" data-a="delread" data-id="${esc(x.id)}">Usuń ostatni odczyt</button></div>`:''}</div>`}).join('')||empty('Nie ma jeszcze żadnego licznika.'),'<button data-a="meter">Dodaj licznik</button>')
+ +sec('Rozliczenia prądu',l.slice().reverse().map(c=>charge(c)).join('')||empty('Pierwszy odczyt to stan początkowy. Każdy kolejny sam wyliczy kwotę do zapłaty.'))},
+obow(){const a=S.chores.filter(c=>c.active),late=a.filter(c=>diff(c.next_due)<0),mine=a.filter(c=>c.assignee_id===S.me.id&&diff(c.next_due)<=7),since=Date.now()-30*864e5;
+ hero(S.owner?(late.length?`Zaległe obowiązki: ${late.length}`:'Obowiązki na bieżąco'):(mine.length?`Twoja kolej: ${mine.length}`:'Nic na Ciebie nie czeka'),S.owner?'Każdy mieszkaniec odhacza swoje z telefonu':mine.length?mine.map(c=>esc(c.name)).join(', '):'W najbliższych 7 dniach nie masz dyżuru');
+ const soon=a.filter(c=>diff(c.next_due)<=7),later=a.filter(c=>diff(c.next_due)>7),who=S.people.filter(p=>p.active&&(p.role==='resident'||S.log.some(l=>l.person_id===p.id))),cnt=who.map(p=>S.log.filter(l=>l.person_id===p.id&&new Date(l.done_at)>since).length),mx=Math.max(1,...cnt),seen=new Set();
+ return sec('Do zrobienia teraz',soon.map(chore).join('')||empty('Najbliższy tydzień jest wolny.'),S.owner?'<button data-a="chore">Dodaj obowiązek</button>':'')+(later.length?sec('Później',later.map(chore).join('')):'')
+ +sec('Kto ile zrobił przez 30 dni',`<div class="bars">${who.map((p,i)=>`<div><span>${esc(p.name)}</span><i style="width:${cnt[i]/mx*100}%"></i><b>${cnt[i]}</b></div>`).join('')}</div>`)
+ +sec('Ostatnio zrobione',S.log.slice(0,15).map(l=>{const c=S.chores.find(c=>c.id===l.chore_id),last=!seen.has(l.chore_id);seen.add(l.chore_id);return`<div class="row"><div><b>${esc(c?.name)}</b><br><span class="m">${esc(P(l.person_id))}, ${new Date(l.done_at).toLocaleDateString('pl-PL',{day:'numeric',month:'long'})}</span></div>${last&&(S.owner||l.person_id===S.me.id)?`<button class="t" data-a="undo" data-id="${esc(l.id)}">Cofnij</button>`:''}</div>`}).join('')||empty('Tu pojawi się historia po pierwszym odhaczeniu.'))},
+moje(){const l=S.charges.filter(c=>c.person_id===S.me.id),u=l.filter(c=>c.left>0);hero(u.length?zl(sum(u))+' do zapłaty':'Wszystko zapłacone','Widzisz tylko swoje rozliczenia');return sec('Twoje płatności',l.slice().reverse().map(c=>charge(c,false)).join('')||empty('Nie ma jeszcze żadnych rozliczeń.'))},
+ludzie(){const s=S.set,ex=S.people.filter(p=>!p.active);hero(esc(s.flat_name),`Mieszkańcy: ${residents().length}`);
+ return asks()+sec('Mieszkańcy',residents().map(p=>{const l=S.leases.find(l=>l.person_id===p.id),x=X(p.id);return`<div class="row"><div><b>${esc(p.name)}</b><br><span class="m">${x?'Tel. '+esc(ph(x.phone)):'Brak numeru telefonu'}. ${l?`Termin: ${l.due_day}. dzień miesiąca`:'Brak ustawionego czynszu'}</span><br><span class="tag ${p.user_id?'o':''}">${p.user_id?'Ma dostęp':x?.pending_user?'Prosi o dostęp':x?'Nie ustawił(a) jeszcze hasła':'Bez dostępu'}</span></div><div class="amt">${l?zl(l.rent):''}</div><div class="act">${p.user_id?`<button class="d" data-a="reset" data-id="${esc(p.id)}">Odbierz dostęp</button>`:x?.pending_user?'':x?`<button class="p" data-a="link" data-id="${esc(p.id)}">Kopiuj wiadomość z linkiem</button>`:`<button class="p" data-a="person" data-id="${esc(p.id)}">Dodaj numer telefonu</button>`}<button data-a="person" data-id="${esc(p.id)}">Edytuj</button></div></div>`}).join('')||empty('Dodaj pierwszego mieszkańca.'),'<button data-a="person">Dodaj mieszkańca</button>')
+ +(ex.length?sec('Wyprowadzili się',ex.map(p=>`<div class="row"><b>${esc(p.name)}</b><button data-a="back" data-id="${esc(p.id)}">Przywróć</button></div>`).join('')):'')
+ +sec('Ustawienia',`<label class="ck"><input type="checkbox" id="see" ${s.residents_see_own?'checked':''}>Mieszkaniec widzi własne płatności</label><p class="m">Gdy wyłączone, kwoty i wpłaty widzisz tylko Ty. Cudzych płatności mieszkańcy nie widzą nigdy.</p><div class="act" style="margin-top:14px"><button data-a="flat">Zmień nazwę mieszkania</button><button data-a="myphone">Zmień swój numer</button><button data-a="pass">Zmień swoje hasło</button></div>`)},
+konto(){hero(esc(S.me.name),'Logujesz się numerem '+esc(ph(X(S.me.id)?.phone)));return sec('Hasło','<p style="margin-bottom:14px">Jeśli zapomnisz hasła, poproś administratora o odebranie i ponowne nadanie dostępu. Potem ustawisz nowe.</p><button data-a="pass">Zmień hasło</button>')}
+};
+function draw(){$('#flat').textContent=S.set.flat_name;$('#main').innerHTML=V[tab]();$('#tabs').innerHTML=tabs().map(t=>`<button data-t="${t[0]}" ${t[0]===tab?'aria-current="page"':''}>${t[1]}</button>`).join('')}
+
+function dlg(title,body,save,fn){const d=$('#dlg');d.innerHTML=`<form novalidate><h2 id="dt">${title}</h2>${body}<p class="err" role="alert"></p><div class="end"><button type="button" data-x>${save?'Anuluj':'Zamknij'}</button>${save?`<button class="p">${save}</button>`:''}</div></form>`;
+ const f=d.querySelector('form');d.querySelector('[data-x]').onclick=()=>d.close();
+ f.onsubmit=async e=>{e.preventDefault();if(!fn)return d.close();const b=f.querySelector('button.p'),er=f.querySelector('.err');er.textContent='';b.disabled=true;
+  try{const r=await fn(Object.fromEntries(new FormData(f)),f);if(r!==false){await refresh();d.close();if(typeof r==='string')toast(r)}}catch(x){er.textContent=msg(x)}b.disabled=false};
+ if(!d.open)d.showModal();return f}
+const need=(c,t)=>{if(!c)throw Error(t)};
+const inp=(n,l,v='',x='')=>`<label>${l}<input name="${n}" id="f-${n}" value="${esc(v)}" ${x}></label>`,dec='inputmode="decimal" autocomplete="off"';
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);toast(m)}catch{dlg('Skopiuj tekst',`<p class="empty" style="user-select:all">${esc(t)}</p>`)}};
+const refresh=async()=>{try{await load()}catch(e){toast(msg(e))}};
+const dc=v=>v==null?'':String(v).replace('.',',');
+
+const A={
+m(b){month=addM(month,+b.dataset.n);draw()},
+pay(_,id){const c=S.charges.find(c=>c.id===id);dlg(`Wpłata: ${esc(P(c.person_id))}`,`<p>${esc(what(c))}</p>${inp('a','Kwota (zł)',dc(c.left),dec)}${inp('d','Data wpłaty',today(),'type="date" max="'+today()+'"')}`,'Zapisz wpłatę',async v=>{const a=num(v.a);need(a>0,'Podaj kwotę większą od zera.');need(v.d,'Podaj datę wpłaty.');need(cents(a)<=cents(c.left),`Do zapłaty zostało ${zl(c.left)}. Nadwyżkę zapisz przy kolejnej opłacie.`);await ok(sb.from('payments').insert({charge_id:id,amount:a,paid_on:v.d}));return'Wpłata zapisana'})},
+remind(_,id){const c=S.charges.find(c=>c.id===id),n=diff(c.due_date);copy(`Cześć ${P(c.person_id)}, przypominam o opłacie: ${what(c).toLowerCase()}. Do zapłaty ${zl(c.left)}, termin ${n<0?'minął':'mija'} ${day(c.due_date)}. Dzięki!`,'Przypomnienie skopiowane')},
+charge(_,id){const c=S.charges.find(c=>c.id===id),f=dlg(`${esc(P(c.person_id))}: ${esc(what(c))}`,`${c.pays.map(p=>`<div class="row"><div>${esc(day(p.paid_on))}<br><b>${zl(p.amount)}</b></div><button type="button" class="t d" data-del="${esc(p.id)}">Usuń wpłatę</button></div>`).join('')||'<p class="m">Brak wpłat.</p>'}${inp('a','Kwota opłaty (zł)',dc(c.amount),dec)}${inp('d','Termin płatności',c.due_date,'type="date"')}`,'Zapisz zmiany',async v=>{const a=num(v.a);need(a>=0,'Podaj poprawną kwotę.');need(v.d,'Podaj termin.');await ok(sb.from('charges').update({amount:a,due_date:v.d}).eq('id',id));return'Zapisano'});
+ f.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='Na pewno usunąć?';return}b.disabled=true;try{await ok(sb.from('payments').delete().eq('id',b.dataset.del));await refresh();$('#dlg').close();toast('Wpłata usunięta')}catch(e){f.querySelector('.err').textContent=msg(e);b.disabled=false}})},
+price(){const s=S.set;dlg('Cena prądu',`${inp('p','Cena za 1 kWh (zł)',dc(s.kwh_price),dec+' placeholder="z Twojego rachunku"')}${inp('x','Opłata stała przy każdym odczycie licznika (zł)',dc(s.elec_fixed),dec)}${inp('n','Ile dni na zapłatę',s.elec_due_days,'inputmode="numeric"')}<p class="m">Nowa cena działa od następnego odczytu. Starych rozliczeń nie zmienia.</p>`,'Zapisz',async v=>{const p=num(v.p),x=num(v.x||'0'),n=num(v.n);need(p>0&&p<100,'Podaj cenę za kWh.');need(x>=0,'Podaj poprawną opłatę stałą.');need(Number.isInteger(n)&&n>=0&&n<=90,'Termin: od 0 do 90 dni.');await ok(sb.from('settings').update({kwh_price:p,elec_fixed:x,elec_due_days:n}).eq('id',1));return'Cena zapisana'})},
+read(_,id){const m=S.meters.find(m=>m.id===id),x=S.readings.filter(r=>r.meter_id===id).at(-1),s=S.set;if(x&&s.kwh_price==null)return A.price();
+ const f=dlg(esc(m.name),`<p class="m">${x?`Poprzedni stan: ${n0.format(x.value)} kWh (${esc(day(x.read_on))})`:'To będzie stan początkowy, bez naliczenia opłaty.'}</p>${inp('v','Stan licznika (kWh)','',dec)}${inp('d','Data odczytu',today(),'type="date" max="'+today()+'"')}<p id="calc" aria-live="polite"><b></b></p>`,'Zapisz odczyt',async v=>{const a=num(v.v);need(a>=0,'Podaj stan licznika.');need(v.d,'Podaj datę.');await ok(sb.rpc('add_reading',{p_meter:id,p_date:v.d,p_value:a}));return x?'Odczyt zapisany, opłata naliczona':'Stan początkowy zapisany'});
+ if(x)f.querySelector('#f-v').oninput=e=>{const u=num(e.target.value)-x.value;f.querySelector('#calc b').textContent=u>=0?`Zużycie ${n0.format(u)} kWh, do zapłaty ${zl(u*s.kwh_price+ +s.elec_fixed)}`:''}},
+delread(_,id){dlg('Usunąć ostatni odczyt?','<p>Zniknie też naliczona z niego opłata.</p>','Usuń odczyt',async()=>{await ok(sb.rpc('delete_reading',{p_id:+id}));return'Odczyt usunięty'})},
+meter(){dlg('Nowy licznik',`${inp('n','Nazwa','','maxlength="60" placeholder="np. Licznik główny"')}<label>Kto płaci<select name="p" id="f-p"><option value="">Wszyscy po równo</option>${residents().map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select></label>`,'Dodaj licznik',async v=>{need(v.n.trim(),'Podaj nazwę.');await ok(sb.from('meters').insert({name:v.n.trim(),person_id:v.p||null}));return'Licznik dodany'})},
+done(b,id){const c=S.chores.find(c=>c.id===id);if(!S.owner)return act(b,async()=>{await ok(sb.rpc('complete_chore',{p_chore:id}));return'Odhaczone, dzięki!'});
+ const l=S.people.filter(p=>p.active);dlg(esc(c.name),`<label>Kto to zrobił<select name="p" id="f-p">${l.map(p=>`<option value="${esc(p.id)}" ${p.id===(c.assignee_id||residents()[0]?.id)?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>`,'Zrobione',async v=>{await ok(sb.rpc('complete_chore',{p_chore:id,p_person:v.p}));return'Odhaczone'})},
+undo(b,id){act(b,async()=>{await ok(sb.rpc('undo_chore',{p_log:+id}));return'Cofnięte'})},
+chore(_,id){const c=S.chores.find(c=>c.id===id),r=S.people.filter(p=>p.active),mem=c?c.members:residents().map(p=>p.id);
+ const f=dlg(c?'Edytuj obowiązek':'Nowy obowiązek',`${inp('n','Nazwa',c?.name,'maxlength="80" placeholder="np. Wyniesienie śmieci"')}${inp('i','Co ile dni',c?.interval_days??7,'inputmode="numeric"')}${inp('d','Najbliższy termin',c?.next_due??today(),'type="date"')}
+ <label>Kto to robi<select name="m" id="f-m">${[['rotation','Na zmianę'],['fixed','Zawsze ta sama osoba'],['anyone','Kto pierwszy, ten robi']].map(x=>`<option value="${x[0]}" ${x[0]===c?.mode?'selected':''}>${x[1]}</option>`).join('')}</select></label>
+ <div id="mem"><b>Osoby na zmianę</b>${r.map(p=>`<label class="ck"><input type="checkbox" data-m="${esc(p.id)}" ${mem.includes(p.id)?'checked':''}>${esc(p.name)}</label>`).join('')}</div>
+ <label id="asg">Czyja kolej<select name="a" id="f-a">${r.map(p=>`<option value="${esc(p.id)}" ${p.id===(c?.assignee_id||mem[0])?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label>${c?'<label class="ck"><input type="checkbox" name="x">Usuń ten obowiązek z listy</label>':''}`,'Zapisz',async v=>{
+ if(v.x){await ok(sb.from('chores').update({active:false}).eq('id',id));return'Obowiązek usunięty'}
+ const n=num(v.i);need(v.n.trim(),'Podaj nazwę.');need(Number.isInteger(n)&&n>=1&&n<=365,'Podaj liczbę dni od 1 do 365.');need(v.d,'Podaj termin.');const on=[...f.querySelectorAll('[data-m]:checked')].map(x=>x.dataset.m),keep=mem.filter(x=>on.includes(x)),ms=[...keep,...on.filter(x=>!keep.includes(x))];
+ if(v.m==='rotation'){need(ms.length,'Zaznacz przynajmniej jedną osobę.');need(ms.includes(v.a),'Osoba, której jest kolej, musi być zaznaczona.')}
+ const o={name:v.n.trim(),interval_days:n,next_due:v.d,mode:v.m,members:ms,assignee_id:v.m==='anyone'?null:v.a};await ok(c?sb.from('chores').update(o).eq('id',id):sb.from('chores').insert(o));return'Zapisano'});
+ const sy=()=>{const m=f.querySelector('#f-m').value;f.querySelector('#mem').hidden=m!=='rotation';f.querySelector('#asg').hidden=m==='anyone';f.querySelector('#asg').firstChild.textContent=m==='fixed'?'Osoba':'Czyja kolej'};f.querySelector('#f-m').onchange=sy;sy()},
+person(_,id){const p=S.people.find(p=>p.id===id),l=S.leases.find(l=>l.person_id===id),cur=today().slice(0,8)+'01';
+ dlg(p?esc(p.name):'Nowy mieszkaniec',`${inp('n','Imię',p?.name,'maxlength="60" autocomplete="off"')}${inp('t','Numer telefonu (do logowania)',ph(X(id)?.phone),'type="tel" inputmode="tel" autocomplete="off"')}${inp('r','Czynsz miesięcznie (zł)',dc(l?.rent),dec)}${inp('d','Termin: dzień miesiąca (1–28)',l?.due_day??10,'inputmode="numeric"')}${p?'<p class="m">Nowa kwota i termin działają od następnego miesiąca. Już naliczony czynsz zmienisz w jego szczegółach.</p><label class="ck"><input type="checkbox" name="x">Wyprowadzka: odbierz dostęp i przestań naliczać</label>':`<label>Naliczaj od<select name="s" id="f-s">${[0,1,2].map(i=>`<option value="${addM(cur,i)}">${esc(mon(addM(cur,i)))}</option>`).join('')}</select></label><label class="ck"><input type="checkbox" name="k" checked>Dodaj podlicznik prądu</label><label class="ck"><input type="checkbox" name="o" checked>Dopisz do obowiązków na zmianę</label>`}`,'Zapisz',async v=>{
+ if(v.x){await ok(sb.from('people').update({active:false}).eq('id',id));return'Dostęp odebrany, historia zostaje'}
+ const n=v.n.trim(),r=num(v.r),d=num(v.d);need(n,'Podaj imię.');need(r>=0,'Podaj kwotę czynszu.');need(Number.isInteger(d)&&d>=1&&d<=28,'Termin: dzień od 1 do 28.');
+ const t=v.t.trim();need(!t||t.replace(/\D/g,'').length>=9,'Podaj poprawny numer telefonu.');need(t||!X(id),'Numer jest potrzebny do logowania. Żeby zablokować wejście, odbierz dostęp.');
+ if(p){if(t&&t!==ph(X(id)?.phone))await ok(sb.rpc('set_phone',{p_person:id,p_phone:t}));await ok(sb.from('people').update({name:n}).eq('id',id));await ok(sb.from('leases').upsert({person_id:id,rent:r,due_day:d,start_month:l?.start_month??cur}));return'Zapisano'}
+ const x=(await ok(sb.from('people').insert({name:n}).select()))[0];await ok(sb.from('leases').insert({person_id:x.id,rent:r,due_day:d,start_month:v.s}));if(v.k)await ok(sb.from('meters').insert({name:'Podlicznik – '+n,person_id:x.id}));
+ if(v.o)for(const c of S.chores.filter(c=>c.active&&c.mode==='rotation'))await ok(sb.from('chores').update({members:[...c.members,x.id]}).eq('id',c.id));if(t)await ok(sb.rpc('set_phone',{p_person:x.id,p_phone:t}));return'Mieszkaniec dodany'})},
+back(b,id){act(b,async()=>{const l=S.leases.find(l=>l.person_id===id);if(l)await ok(sb.from('leases').update({start_month:today().slice(0,8)+'01'}).eq('person_id',id));await ok(sb.from('people').update({active:true}).eq('id',id));return'Przywrócono'})},
+approve(b,id){act(b,async()=>{await ok(sb.rpc('approve_access',{p_person:id}));return'Dostęp nadany'})},
+reset(_,id){const p=S.people.find(p=>p.id===id),w=!p.user_id;dlg(w?'Odrzucić prośbę?':'Odebrać dostęp?',`<p>${esc(p.name)} ${w?'nie wejdzie do aplikacji':'straci dostęp od razu'}. Rozliczenia i historia zostają. Ta osoba może ponownie ustawić hasło i poprosić o dostęp, więc tak samo postąp, gdy ktoś zapomni hasła.</p>`,w?'Odrzuć':'Odbierz dostęp',async()=>{await ok(sb.rpc('reset_access',{p_person:id}));return w?'Prośba odrzucona':'Dostęp odebrany'})},
+link(_,id){copy(`Cześć ${P(id)}! Wejdź na ${location.origin+location.pathname}, wybierz „Pierwszy raz? Ustaw hasło”, wpisz numer ${ph(X(id).phone)} i wymyśl hasło. Potem daj mi znać, a nadam Ci dostęp.`,'Wiadomość skopiowana')},
+myphone(){dlg('Twój numer telefonu',inp('t','Numer do logowania',ph(X(S.me.id)?.phone),'type="tel" inputmode="tel"'),'Zapisz',async v=>{await ok(sb.rpc('set_phone',{p_person:S.me.id,p_phone:v.t}));return'Od teraz loguj się nowym numerem'})},
+flat(){dlg('Nazwa mieszkania',inp('n','Nazwa',S.set.flat_name,'maxlength="60"'),'Zapisz',async v=>{need(v.n.trim(),'Podaj nazwę.');await ok(sb.from('settings').update({flat_name:v.n.trim()}).eq('id',1));return'Zapisano'})},
+pass(){dlg('Zmień hasło',`${inp('a','Nowe hasło (min. 8 znaków)','','type="password" autocomplete="new-password" maxlength="72"')}${inp('b','Powtórz hasło','','type="password" autocomplete="new-password"')}`,'Zmień hasło',async v=>{need(v.a.length>=8,'Hasło musi mieć co najmniej 8 znaków.');need(v.a===v.b,'Hasła się różnią.');const{error}=await sb.auth.updateUser({password:v.a});if(error)throw Error(error.code==='same_password'?'To jest obecne hasło.':msg(error));return'Hasło zmienione'})}
+};
+async function act(b,fn){if(busy)return;busy=true;b.disabled=true;try{const t=await fn();if(t){await refresh();toast(t)}}catch(e){toast(msg(e))}busy=false;b.disabled=false}
+$('#app').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t){tab=b.dataset.t;draw();scrollTo(0,0)}else if(b.dataset.a)A[b.dataset.a](b,b.dataset.id)};
+$('#app').onchange=e=>{if(e.target.id==='see'){const v=e.target.checked;act(e.target,async()=>{await ok(sb.from('settings').update({residents_see_own:v}).eq('id',1));return v?'Mieszkańcy widzą swoje płatności':'Płatności widzisz tylko Ty'}).then(()=>S&&draw())}};
+$('#out').onclick=async()=>{await sb.auth.signOut({scope:'local'});tab='dzis';showLogin()};
+let adm=false;const sw=(v,a=false)=>{adm=a;$('#fl').hidden=v!=='l';$('#fc').hidden=v!=='n';$('#fw').hidden=v!=='w';$('#c-codeL').hidden=$('#toAdmin').hidden=false;$('#c-codeL').hidden=!a;$('#toAdmin').hidden=a;$('#c-go').textContent=a?'Uruchom konto':'Poproś o dostęp';$('#c-info').textContent=a?'Kod działa tylko raz. Później logujesz się samym numerem i hasłem.':'Użyj numeru, który ma administrator. Wejdziesz, gdy administrator nada Ci dostęp.';document.querySelectorAll('#login .err').forEach(e=>e.textContent='')};
+$('#toNew').onclick=()=>sw('n');$('#toAdmin').onclick=()=>sw('n',true);$('#toLogin').onclick=$('#fwb').onclick=()=>sw('l');
+const signIn=async(t,p)=>{need(t.replace(/\D/g,'').length>=9,'Podaj poprawny numer telefonu.');const id=await ok(sb.rpc('login_id',{p_phone:t}));const{error}=await sb.auth.signInWithPassword({email:id+'@mieszkanie.local',password:p});if(error)throw Error(error.code==='invalid_credentials'?'Zły numer telefonu lub hasło.':msg(error));await load()};
+const auth=(f,fn)=>f.onsubmit=async e=>{e.preventDefault();const b=f.querySelector('.p'),er=f.querySelector('.err');er.textContent='';b.disabled=true;try{await fn();f.reset()}catch(x){er.textContent=msg(x)}b.disabled=false};
+auth($('#fl'),()=>signIn($('#l-phone').value,$('#l-pass').value));
+auth($('#fc'),async()=>{const p=$('#c-pass').value,t=$('#c-phone').value;need(t.replace(/\D/g,'').length>=9,'Podaj poprawny numer telefonu.');need(p.length>=8,'Hasło musi mieć co najmniej 8 znaków.');need(p===$('#c-pass2').value,'Hasła się różnią.');need(!adm||$('#c-code').value.trim(),'Wpisz kod administratora.');const r=await fetch(URL_+'/functions/v1/aktywacja',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify({phone:t,password:p,...(adm?{code:$('#c-code').value}:{})})}),j=await r.json().catch(()=>({}));need(r.ok,j.error||'Nie udało się. Spróbuj ponownie.');if(!adm)return sw('w');sw('l');await signIn(t,p)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&!$('#dlg').open&&!busy)refresh()});
+load().catch(e=>{showLogin();$('#fl .err').textContent=msg(e)});
+}
+</script>
+</body></html>
